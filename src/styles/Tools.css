@@ -1,0 +1,483 @@
+
+/* =========================================================
+   RANDOM NUMBER GENERATOR
+   Independent Responsive Styling
+========================================================= */
+
+.random-generator {
+    --rng-primary: #16a34a;
+    --rng-primary-dark: #15803d;
+    --rng-soft: rgba(22, 163, 74, 0.08);
+    --rng-border: var(--line, #e5e7eb);
+    --rng-text: var(--ink, #172033);
+    --rng-muted: var(--muted, #64748b);
+    --rng-surface: var(--surface, #ffffff);
+}
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.rng-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(350px, 1.15fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+}
+
+.rng-card {
+    min-width: 0;
+    padding: 26px;
+    background: var(--rng-surface);
+    border: 1px solid var(--rng-border);
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(15, 23, 42, 0.045);
+}
+
+.rng-card h2 {
+    margin: 0;
+    color: var(--rng-text);
+    font-size: 19px;
+    font-weight: 750;
+}
+
+/* =========================================================
+   HEADER ICON
+========================================================= */
+
+.rng-main-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+.rng-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+.rng-field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rng-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.rng-field label {
+    color: var(--rng-text);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.rng-field input {
+    width: 100%;
+    min-width: 0;
+    height: 45px;
+    padding: 0 13px;
+    border: 1px solid var(--rng-border);
+    border-radius: 10px;
+    background: var(--rng-surface);
+    color: var(--rng-text);
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.rng-field input:focus {
+    border-color: var(--rng-primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+.rng-field input::placeholder {
+    color: #94a3b8;
+}
+
+/* =========================================================
+   CHECKBOX
+========================================================= */
+
+.rng-check-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--rng-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rng-check-option:hover {
+    border-color: var(--rng-primary);
+    background: var(--rng-soft);
+}
+
+.rng-check-option input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--rng-primary);
+    cursor: pointer;
+}
+
+.rng-check-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.rng-check-option strong {
+    color: var(--rng-text);
+    font-size: 13px;
+}
+
+.rng-check-option small {
+    color: var(--rng-muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.rng-error {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.rng-error span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #dc2626;
+    color: white;
+    font-weight: 800;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.rng-primary-btn,
+.rng-secondary-btn,
+.rng-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.rng-primary-btn {
+    padding: 12px 17px;
+    color: #ffffff;
+    background: var(--rng-primary);
+    box-shadow: 0 4px 12px rgba(22, 163, 74, 0.15);
+}
+
+.rng-primary-btn:hover {
+    background: var(--rng-primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.2);
+}
+
+.rng-secondary-btn {
+    padding: 11px 16px;
+    color: var(--rng-text);
+    background: var(--rng-surface);
+    border: 1px solid var(--rng-border);
+}
+
+.rng-secondary-btn:hover {
+    color: var(--rng-primary);
+    border-color: var(--rng-primary);
+    background: var(--rng-soft);
+}
+
+.rng-full-btn {
+    width: 100%;
+    min-height: 47px;
+    font-size: 14px;
+}
+
+.rng-icon-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--rng-surface);
+    border: 1px solid var(--rng-border);
+    color: var(--rng-muted);
+    font-size: 22px;
+}
+
+.rng-icon-btn:hover {
+    color: var(--rng-primary);
+    border-color: var(--rng-primary);
+    background: var(--rng-soft);
+    transform: rotate(45deg);
+}
+
+.random-generator button:focus-visible {
+    outline: 3px solid rgba(22, 163, 74, 0.3);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESULTS HEADER
+========================================================= */
+
+.rng-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.rng-card-header h2 {
+    margin-bottom: 6px;
+}
+
+.rng-card-header small {
+    color: var(--rng-muted);
+    font-size: 12px;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.rng-empty {
+    min-height: 290px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 1px dashed var(--rng-border);
+    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.035);
+}
+
+.rng-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 17px;
+    border-radius: 18px;
+    background: var(--rng-soft);
+    color: var(--rng-primary);
+    font-size: 40px;
+}
+
+.rng-empty h3 {
+    margin: 0 0 8px;
+    color: var(--rng-text);
+    font-size: 16px;
+}
+
+.rng-empty p {
+    margin: 0 0 7px;
+    color: var(--rng-text);
+    font-size: 13px;
+}
+
+.rng-empty small {
+    color: var(--rng-muted);
+    font-size: 11px;
+}
+
+/* =========================================================
+   NUMBER RESULTS
+========================================================= */
+
+.rng-number-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-height: 430px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.rng-number-results::-webkit-scrollbar {
+    width: 5px;
+}
+
+.rng-number-results::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.rng-number-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border: 1px solid var(--rng-border);
+    border-radius: 10px;
+    background: var(--rng-surface);
+    transition: 0.2s ease;
+}
+
+.rng-number-chip:hover {
+    border-color: var(--rng-primary);
+    background: var(--rng-soft);
+    transform: translateY(-2px);
+}
+
+.rng-number-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 5px;
+    border-radius: 7px;
+    background: var(--rng-soft);
+    color: var(--rng-primary);
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.rng-number-chip strong {
+    color: var(--rng-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+/* =========================================================
+   EXPORT BUTTONS
+========================================================= */
+
+.rng-export-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.rng-export-row button {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+}
+
+/* =========================================================
+   SECURITY INFORMATION
+========================================================= */
+
+.rng-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid rgba(22, 163, 74, 0.15);
+    border-radius: 10px;
+    background: var(--rng-soft);
+}
+
+.rng-security-note span {
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.rng-security-note p {
+    margin: 0;
+    color: var(--rng-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 900px) {
+    .rng-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .rng-card {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .rng-card h2 {
+        font-size: 17px;
+    }
+
+    .rng-field-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .rng-number-chip {
+        padding: 9px 11px;
+    }
+
+    .rng-number-chip strong {
+        font-size: 13px;
+    }
+
+    .rng-export-row {
+        gap: 7px;
+    }
+
+    .rng-export-row button {
+        padding: 10px 7px;
+        font-size: 11px;
+    }
+
+    .rng-empty {
+        min-height: 240px;
+    }
+}
+
+@media (max-width: 350px) {
+    .rng-export-row {
+        flex-direction: column;
+    }
+
+    .rng-export-row button {
+        width: 100%;
+    }
+}
